@@ -1,0 +1,226 @@
+@import "tailwindcss";
+
+/*
+  SEO Rank Tracker — Design System
+  Style: Professional utility dashboard (Топвизор / Серпстат style)
+  Font: PT Sans (Cyrillic-optimized)
+  Colors: Light gray page, white panels, blue/green accents,
+          Yandex orange (#f59e0b) + Google blue (#3b82f6) for charts
+*/
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'PT Sans', 'Segoe UI', Arial, sans-serif;
+    font-size: 13px;
+    background-color: #e8eaed;
+    color: #1f2937;
+    margin: 0;
+  }
+}
+
+@layer components {
+  /* ---- Panels ---- */
+  .seo-panel {
+    background: #fff;
+    border: 1px solid #d1d5db;
+    border-radius: 3px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+  }
+
+  .seo-panel-header {
+    background: linear-gradient(to bottom, #f3f4f6, #e9eaec);
+    border-bottom: 1px solid #d1d5db;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  /* ---- Buttons ---- */
+  .seo-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: 500;
+    border-radius: 3px;
+    border: 1px solid;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+
+  .seo-btn-primary {
+    background: #3b82f6;
+    border-color: #2563eb;
+    color: #fff;
+  }
+  .seo-btn-primary:hover { background: #2563eb; }
+
+  .seo-btn-secondary {
+    background: #f3f4f6;
+    border-color: #d1d5db;
+    color: #374151;
+  }
+  .seo-btn-secondary:hover { background: #e5e7eb; }
+
+  .seo-btn-green {
+    background: #22c55e;
+    border-color: #16a34a;
+    color: #fff;
+  }
+  .seo-btn-green:hover { background: #16a34a; }
+
+  .seo-btn-amber {
+    background: #fbbf24;
+    border-color: #d97706;
+    color: #78350f;
+  }
+  .seo-btn-amber:hover { background: #f59e0b; }
+
+  /* ---- Tabs ---- */
+  .seo-tab-active {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 3px;
+    border: 1px solid #d97706;
+    background: #fbbf24;
+    color: #78350f;
+    cursor: pointer;
+  }
+
+  .seo-tab-inactive {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    font-size: 12px;
+    border-radius: 3px;
+    border: 1px solid #d1d5db;
+    background: #fff;
+    color: #4b5563;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .seo-tab-inactive:hover { background: #f3f4f6; }
+
+  /* ---- Table ---- */
+  .seo-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+
+  .seo-table th {
+    background: #f3f4f6;
+    border: 1px solid #d1d5db;
+    padding: 5px 8px;
+    text-align: left;
+    font-weight: 600;
+    color: #6b7280;
+    white-space: nowrap;
+  }
+
+  .seo-table td {
+    border: 1px solid #e5e7eb;
+    padding: 4px 8px;
+  }
+
+  .seo-table tbody tr:nth-child(even) td {
+    background: #f9fafb;
+  }
+
+  .seo-table tbody tr:hover td {
+    background: #eff6ff;
+  }
+
+  /* ---- Form inputs ---- */
+  .seo-input {
+    border: 1px solid #d1d5db;
+    border-radius: 3px;
+    padding: 3px 8px;
+    font-size: 12px;
+    background: #fff;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .seo-input:focus { border-color: #3b82f6; box-shadow: 0 0 0 2px rgba(59,130,246,0.15); }
+
+  .seo-select {
+    border: 1px solid #d1d5db;
+    border-radius: 3px;
+    padding: 3px 8px;
+    font-size: 12px;
+    background: #fff;
+    font-family: inherit;
+    outline: none;
+    cursor: pointer;
+  }
+  .seo-select:focus { border-color: #3b82f6; }
+
+  /* ---- Position change indicators ---- */
+  .pos-up   { color: #16a34a; font-weight: 600; }
+  .pos-down { color: #dc2626; font-weight: 600; }
+  .pos-same { color: #9ca3af; }
+
+  /* ---- Status badge ---- */
+  .badge-active {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: #fbbf24;
+    border: 2px solid #d97706;
+  }
+
+  /* ---- Info box ---- */
+  .info-box {
+    display: flex;
+    gap: 8px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 3px;
+    padding: 10px 12px;
+    font-size: 12px;
+    color: #1e40af;
+  }
+
+  /* ---- Modal overlay ---- */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal-box {
+    position: relative;
+    background: #fff;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+    width: 700px;
+    max-width: 95vw;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 16px;
+    background: linear-gradient(to bottom, #e5e7eb, #d1d5db);
+    border-bottom: 1px solid #d1d5db;
+    border-radius: 4px 4px 0 0;
+  }
+}

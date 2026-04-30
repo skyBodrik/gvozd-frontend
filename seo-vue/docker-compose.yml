@@ -1,0 +1,80 @@
+version: '3.9'
+
+services:
+  # ── Frontend (Vue 3 + Vite dev server with hot-reload) ──────────────────────
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: gvozd-frontend
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./src:/app/src          # hot-reload: mount source
+      - ./index.html:/app/index.html
+      - ./vite.config.ts:/app/vite.config.ts
+    environment:
+      - VITE_API_BASE_URL=http://localhost:3001
+    depends_on:
+      - mock-api
+    networks:
+      - seo-net
+
+  # ── Mock API (Express, replaces real backend during development) ─────────────
+  mock-api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    container_name: seo-mock-api
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+      - NODE_ENV=development
+    networks:
+      - seo-net
+
+  # ── PostgreSQL (for real backend development) ────────────────────────────────
+  postgres:
+    image: postgres:16-alpine
+    container_name: seo-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: seotracker
+      POSTGRES_USER: seotracker
+      POSTGRES_PASSWORD: seotracker_dev
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./api/migrations/001_init.sql:/docker-entrypoint-initdb.d/001_init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U seotracker"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - seo-net
+
+  # ── pgAdmin (optional, comment out if not needed) ────────────────────────────
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: seo-pgadmin
+    ports:
+      - "5050:80"
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@seotracker.local
+      PGADMIN_DEFAULT_PASSWORD: admin
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - seo-net
+    profiles:
+      - tools   # start only with: docker compose --profile tools up
+
+volumes:
+  postgres_data:
+
+networks:
+  seo-net:
+    driver: bridge
